@@ -149,7 +149,10 @@ python var_for_matcher.py \
     --eta 1e-3 --gamma 1e-1 \
     --alpha 0.8 --beta 0.2 --exp 1.0 \
     --num_merging_mask 10 --num_centers 8 --num_neg_prompts 4 \
-    --repair_mode audit_full --bg_quantile 0.20 \
+    --sample-range "(4,6)" --box_nms_thresh 1.0 --multimask_output 0 \
+    --repair_mode audit_full --bg_quantile 0.12 \
+    --retention_thresh 0.95 --reduction_thresh 0.25 --pad_box_ratio 0.15 \
+    --pure_base 1 --native_sampling 1 \
     --alpha_list 0.0 --beta_list 0.0 \
     --log-root ../results/matcher_var/fss/f0_n1_s42
 
@@ -166,10 +169,10 @@ python Matcher/var_for_matcher.py --run_unit_tests
 
 ### Hyperparameters
 
-| Setting | $\eta$ | $\gamma$ | $T$ | Positive Prompts (PerSAM-F) | Centers (Matcher) | Max Negative Prompts |
+| Setting | $\eta$ | $\gamma$ | $T$ | Positive Prompts (PerSAM-F) | Centers (Matcher) | Max Negative Prompts (PerSAM-F / Matcher) |
 |---|---|---|---|---|---|---|
-| Semantic (FSS-1000, COCO-20$^i$, LVIS-92$^i$) | $10^{-3}$ | $0.1$ | $6$ | $5$ | $8$ | $4$ |
-| Part (PACO-Part, PASCAL-Part) | $10^{-4}$ | $0.1$ | $6$ | $3$ | $5$ | $3$ |
+| Semantic (FSS-1000, COCO-20$^i$, LVIS-92$^i$) | $10^{-3}$ | $0.1$ | $6$ | $5$ | $8$ | $4$ / $4$ |
+| Part (PACO-Part, PASCAL-Part) | $10^{-4}$ | $0.1$ | $6$ | $3$ | $5$ | $2$ / $3$ |
 
 ---
 

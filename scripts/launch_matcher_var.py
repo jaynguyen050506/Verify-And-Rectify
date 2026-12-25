@@ -11,8 +11,8 @@ Usage (from VAR root):
     # All five paper benchmarks (default)
     python scripts/launch_matcher_var.py
 
-    # Specify GPUs and seeds
-    python scripts/launch_matcher_var.py --benchmarks coco --gpus 0,1,2,3 --seeds 42
+    # Specify GPUs
+    python scripts/launch_matcher_var.py --benchmarks coco --gpus 0,1,2,3
 """
 
 import argparse
@@ -26,16 +26,93 @@ REPO_ROOT   = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATCHER_DIR = os.path.join(REPO_ROOT, "Matcher")
 DEFAULT_BENCHMARKS = ['fss', 'coco', 'lvis', 'paco_part', 'pascal_part']
 
-# Pre-defined per-benchmark settings matching the VAR paper:
-# Semantic: eta=1e-3, num_centers=8, neg_points=4
-# Part:     eta=1e-4, num_centers=5, neg_points=3
+# Per-benchmark and per-shot settings for VAR + Matcher reproduction.
 BENCHMARK_CONFIGS = {
-    'coco':        {'eta': 0.001,  'nshots': [1, 5], 'folds': [0, 1, 2, 3],   'alpha': 1.0, 'beta': 0.0, 'exp': 0.0, 'merging': 9,  'num_centers': 8, 'neg_points': 4},
-    'fss':         {'eta': 0.001,  'nshots': [1, 5], 'folds': [0],            'alpha': 0.8, 'beta': 0.2, 'exp': 1.0, 'merging': 10, 'num_centers': 8, 'neg_points': 4},
-    'lvis':        {'eta': 0.001,  'nshots': [1, 5], 'folds': list(range(10)),'alpha': 1.0, 'beta': 0.0, 'exp': 0.0, 'merging': 9,  'num_centers': 8, 'neg_points': 4},
-    'paco_part':   {'eta': 0.0001, 'nshots': [1, 5], 'folds': [0, 1, 2, 3],   'alpha': 0.5, 'beta': 0.5, 'exp': 0.0, 'merging': 5,  'num_centers': 5, 'neg_points': 3},
-    'pascal_part': {'eta': 0.0001, 'nshots': [1, 5], 'folds': [0, 1, 2, 3],   'alpha': 0.5, 'beta': 0.5, 'exp': 0.0, 'merging': 5,  'num_centers': 5, 'neg_points': 3},
-    'dis':         {'eta': 0.0001, 'nshots': [1],    'folds': [0],            'alpha': 0.8, 'beta': 0.2, 'exp': 1.0, 'merging': 10, 'num_centers': 5, 'neg_points': 3},
+    'coco': {
+        'eta': 0.001, 'nshots': [1, 5], 'folds': [0, 1, 2, 3],
+        'alpha': 1.0, 'beta': 0.0, 'exp': 0.0,
+        'merging': 10, 'num_centers': 8, 'neg_points': 4,
+        'use_score_filter': True, 'box_nms_thresh': 0.65,
+        'sample_range': '(2,5)',
+        'bg_quantile': 0.12, 'retention_thresh': 0.90,
+        'reduction_thresh': 0.25, 'pad_box_ratio': 0.10,
+        'native_sampling': 0,
+    },
+    'fss': {
+        'eta': 0.001, 'nshots': [1, 5], 'folds': [0],
+        'alpha': 0.8, 'beta': 0.2, 'exp': 1.0,
+        'merging': 10, 'num_centers': 8, 'neg_points': 4,
+        'use_score_filter': False, 'box_nms_thresh': 1.0,
+        'sample_range': '(4,6)',
+        'bg_quantile': 0.12, 'retention_thresh': 0.95,
+        'reduction_thresh': 0.25, 'pad_box_ratio': 0.15,
+        'native_sampling': 1,
+        'shot_overrides': {
+            5: {
+                'merging': 5, 'sample_range': '(2,5)',
+                'retention_thresh': 0.90, 'pad_box_ratio': 0.10,
+                'native_sampling': 0,
+            },
+        },
+    },
+    'lvis': {
+        'eta': 0.001, 'nshots': [1, 5], 'folds': list(range(10)),
+        'alpha': 0.8, 'beta': 0.2, 'exp': 1.0,
+        'merging': 9, 'num_centers': 8, 'neg_points': 4,
+        'use_score_filter': True, 'box_nms_thresh': 0.65,
+        'sample_range': '(2,5)',
+        'bg_quantile': 0.12, 'retention_thresh': 0.85,
+        'reduction_thresh': 0.20, 'pad_box_ratio': 0.08,
+        'native_sampling': 0,
+        'shot_overrides': {
+            5: {
+                'alpha': 1.0, 'beta': 0.0, 'exp': 0.0,
+                'merging': 5,
+            },
+        },
+    },
+    'paco_part': {
+        'eta': 0.0001, 'nshots': [1, 5], 'folds': [0, 1, 2, 3],
+        'alpha': 0.5, 'beta': 0.5, 'exp': 0.0,
+        'merging': 5, 'num_centers': 5, 'neg_points': 3,
+        'use_score_filter': True, 'box_nms_thresh': 0.65,
+        'sample_range': '(2,4)',
+        'bg_quantile': 0.12, 'retention_thresh': 0.85,
+        'reduction_thresh': 0.20, 'pad_box_ratio': 0.08,
+        'native_sampling': 0,
+        'shot_overrides': {
+            5: {
+                'sample_range': '(2,5)',
+                'retention_thresh': 0.88, 'pad_box_ratio': 0.10,
+            },
+        },
+    },
+    'pascal_part': {
+        'eta': 0.0001, 'nshots': [1, 5], 'folds': [0, 1, 2, 3],
+        'alpha': 0.5, 'beta': 0.5, 'exp': 0.0,
+        'merging': 5, 'num_centers': 5, 'neg_points': 3,
+        'use_score_filter': True, 'box_nms_thresh': 0.65,
+        'sample_range': '(2,4)',
+        'bg_quantile': 0.12, 'retention_thresh': 0.85,
+        'reduction_thresh': 0.20, 'pad_box_ratio': 0.08,
+        'native_sampling': 0,
+        'shot_overrides': {
+            5: {
+                'sample_range': '(2,5)',
+                'retention_thresh': 0.92, 'pad_box_ratio': 0.12,
+            },
+        },
+    },
+    'dis': {
+        'eta': 0.0001, 'nshots': [1], 'folds': [0],
+        'alpha': 0.8, 'beta': 0.2, 'exp': 1.0,
+        'merging': 10, 'num_centers': 5, 'neg_points': 3,
+        'use_score_filter': False, 'box_nms_thresh': 1.0,
+        'sample_range': '(2,5)',
+        'bg_quantile': 0.12, 'retention_thresh': 0.85,
+        'reduction_thresh': 0.20, 'pad_box_ratio': 0.08,
+        'native_sampling': 0,
+    },
 }
 
 
@@ -43,11 +120,14 @@ def build_tasks(benchmarks, seeds, nshots_override=None):
     tasks = []
     for bm in benchmarks:
         cfg = BENCHMARK_CONFIGS[bm]
+        base_cfg = {k: v for k, v in cfg.items() if k != 'shot_overrides'}
+        shot_overrides = cfg.get('shot_overrides', {})
         nshots = nshots_override if nshots_override else cfg['nshots']
         for fold in cfg['folds']:
             for nshot in nshots:
+                eff_cfg = {**base_cfg, **shot_overrides.get(nshot, {})}
                 for seed in seeds:
-                    tasks.append({**cfg, 'benchmark': bm, 'fold': fold,
+                    tasks.append({**eff_cfg, 'benchmark': bm, 'fold': fold,
                                   'nshot': nshot, 'seed': seed})
     return tasks
 
@@ -74,15 +154,21 @@ def run_experiment(task, gpu_id):
         "--max_sample_iterations", "30",
         "--nested",                "6",
         "--repair_mode",           "audit_full",
-        "--bg_quantile",           "0.20",
+        "--bg_quantile",           str(task['bg_quantile']),
+        "--retention_thresh",      str(task['retention_thresh']),
+        "--reduction_thresh",      str(task['reduction_thresh']),
+        "--pad_box_ratio",         str(task['pad_box_ratio']),
+        "--pure_base",             "1",
+        "--native_sampling",       str(task['native_sampling']),
         "--alpha_list",            "0.0",
         "--beta_list",             "0.0",
-        "--use_score_filter",
-        "--box_nms_thresh",        "0.65",
-        "--sample-range",          "(4,6)",
+        "--box_nms_thresh",        str(task['box_nms_thresh']),
+        "--sample-range",          task['sample_range'],
         "--multimask_output",      "0",
         "--log-root",              os.path.join(log_dir, f"f{fold}_n{nshot}_s{seed}"),
     ]
+    if task['use_score_filter']:
+        cmd.append("--use_score_filter")
 
     env = dict(os.environ, CUDA_VISIBLE_DEVICES=str(gpu_id))
     print(f"[GPU {gpu_id}] Start : matcher-var  {bm}  fold={fold}  nshot={nshot}  seed={seed}")
@@ -111,7 +197,7 @@ if __name__ == "__main__":
     parser.add_argument("--gpus", type=str, default="0,1,2,3,4,5",
                         help="Comma-separated GPU IDs")
     parser.add_argument("--seeds", type=str, default="42,43,44,45,46",
-                        help="Comma-separated random seeds (default: 42,43,44,45,46)")
+                        help="Comma-separated random seeds")
     parser.add_argument("--nshots", type=str, default="",
                         help="Optional comma-separated shot counts to override defaults (e.g. 1 or 1,5)")
     args = parser.parse_args()
@@ -122,7 +208,6 @@ if __name__ == "__main__":
     lock   = Lock()
     queue  = build_tasks(args.benchmarks, seeds, nshots_override=nshots)
     print(f"Benchmarks : {args.benchmarks}")
-    print(f"Seeds      : {seeds}")
     print(f"Total tasks: {len(queue)}  |  GPUs: {gpus}")
 
     threads = [Thread(target=worker, args=(g, queue, lock), daemon=True) for g in gpus]

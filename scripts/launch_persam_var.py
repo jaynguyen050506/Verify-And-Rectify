@@ -11,8 +11,8 @@ Usage (from VAR root):
     # All five paper benchmarks (default)
     python scripts/launch_persam_var.py
 
-    # Specify GPUs and seeds
-    python scripts/launch_persam_var.py --benchmarks coco --gpus 0,1,2,3 --seeds 42
+    # Specify GPUs
+    python scripts/launch_persam_var.py --benchmarks coco --gpus 0,1,2,3
 """
 
 import argparse
@@ -26,16 +26,16 @@ REPO_ROOT  = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PERSAM_DIR = os.path.join(REPO_ROOT, "Personalize-SAM")
 DEFAULT_BENCHMARKS = ['fss', 'coco', 'lvis', 'paco_part', 'pascal_part']
 
-# Pre-defined per-benchmark settings matching the VAR paper:
+# Per-benchmark settings:
 # Semantic: eta=1e-3, points=5, neg_points=4
-# Part:     eta=1e-4, points=3, neg_points=3
+# Part:     eta=1e-4, points=3, neg_points=2
 BENCHMARK_CONFIGS = {
     'coco':        {'eta': '1e-3', 'points': 5, 'neg_points': 4, 'folds': [0, 1, 2, 3]},
     'fss':         {'eta': '1e-3', 'points': 5, 'neg_points': 4, 'folds': [0]},
     'lvis':        {'eta': '1e-3', 'points': 5, 'neg_points': 4, 'folds': list(range(10))},
-    'paco_part':   {'eta': '1e-4', 'points': 3, 'neg_points': 3, 'folds': [0, 1, 2, 3]},
-    'pascal_part': {'eta': '1e-4', 'points': 3, 'neg_points': 3, 'folds': [0, 1, 2, 3]},
-    'dis':         {'eta': '1e-4', 'points': 3, 'neg_points': 3, 'folds': [0]},
+    'paco_part':   {'eta': '1e-4', 'points': 3, 'neg_points': 2, 'folds': [0, 1, 2, 3]},
+    'pascal_part': {'eta': '1e-4', 'points': 3, 'neg_points': 2, 'folds': [0, 1, 2, 3]},
+    'dis':         {'eta': '1e-4', 'points': 3, 'neg_points': 2, 'folds': [0]},
 }
 
 
@@ -98,7 +98,7 @@ if __name__ == "__main__":
     parser.add_argument("--gpus", type=str, default="0,1,2,3,4,5",
                         help="Comma-separated GPU IDs")
     parser.add_argument("--seeds", type=str, default="42,43,44,45,46",
-                        help="Comma-separated random seeds (default: 42,43,44,45,46)")
+                        help="Comma-separated random seeds")
     args = parser.parse_args()
 
     gpus  = [int(g.strip()) for g in args.gpus.split(",") if g.strip()]
@@ -106,7 +106,6 @@ if __name__ == "__main__":
     lock  = Lock()
     queue = build_tasks(args.benchmarks, seeds)
     print(f"Benchmarks : {args.benchmarks}")
-    print(f"Seeds      : {seeds}")
     print(f"Total tasks: {len(queue)}  |  GPUs: {gpus}")
 
     threads = [Thread(target=worker, args=(g, queue, lock), daemon=True) for g in gpus]

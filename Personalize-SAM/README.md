@@ -76,12 +76,12 @@ python var_for_persam.py \
 
 ### Part Segmentation (PACO-Part, PASCAL-Part)
 
-Hyperparameters: `--eta 1e-4`, `--gamma 1e-1`, `--nested 6`, `--points_num 3`, `--num_neg_prompts 3`.
+Hyperparameters: `--eta 1e-4`, `--gamma 1e-1`, `--nested 6`, `--points_num 3`, `--num_neg_prompts 2`.
 
 ```bash
 python var_for_persam.py \
     --benchmark pascal_part --fold 0 --seed 42 \
-    --points_num 3 --num_neg_prompts 3 --nested 6 \
+    --points_num 3 --num_neg_prompts 2 --nested 6 \
     --eta 1e-4 --gamma 1e-1 \
     --repair_mode audit_full --bg_quantile 0.20 \
     --alpha_list 0.0 --beta_list 0.0 \
