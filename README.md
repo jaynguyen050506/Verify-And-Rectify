@@ -184,7 +184,7 @@ For direct side-by-side reproduction against PR-MaGIC, the original PR-MaGIC ent
 
 ## Acknowledgements
 
-This repository is heavily built upon [PR-MaGIC](https://github.com/POSTECH-MinjaeLee/PR-MaGIC) (CVPR 2026), as well as [PerSAM](https://github.com/ZrrSkywalker/Personalize-SAM), [Matcher](https://github.com/aim-uofa/Matcher), [Segment Anything (SAM)](https://github.com/facebookresearch/segment-anything), and [DINOv2](https://github.com/facebookresearch/dinov2). Specifically, our test-time Langevin gradient flow formulation, benchmark evaluation pipelines, and preserved PR-MaGIC baseline scripts (`pr_magic_for_persam.py`, `pr_magic_for_matcher.py`) are adapted from the official PR-MaGIC codebase. We sincerely thank Minjae Lee, Sungwoo Hur, Soojin Hwang, Won Hwa Kim, and the authors of PerSAM and Matcher for releasing their code.
+This repository is built upon [PR-MaGIC](https://github.com/POSTECH-MinjaeLee/PR-MaGIC) (CVPR 2026), as well as [PerSAM](https://github.com/ZrrSkywalker/Personalize-SAM), [Matcher](https://github.com/aim-uofa/Matcher), [Segment Anything (SAM)](https://github.com/facebookresearch/segment-anything), and [DINOv2](https://github.com/facebookresearch/dinov2). Specifically, our test-time Langevin gradient flow formulation, benchmark evaluation pipelines, and preserved PR-MaGIC baseline scripts (`pr_magic_for_persam.py`, `pr_magic_for_matcher.py`) are adapted from the official PR-MaGIC codebase. We sincerely thank Minjae Lee, Sungwoo Hur, Soojin Hwang, Won Hwa Kim, and the authors of PerSAM and Matcher for releasing their code.
 
 If you use the PR-MaGIC gradient-flow baseline or evaluation framework from this repository, please also cite PR-MaGIC:
 
