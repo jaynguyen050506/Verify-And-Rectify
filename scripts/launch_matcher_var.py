@@ -43,13 +43,13 @@ BENCHMARK_CONFIGS = {
         'alpha': 0.8, 'beta': 0.2, 'exp': 1.0,
         'merging': 10, 'num_centers': 8, 'neg_points': 4,
         'use_score_filter': False, 'box_nms_thresh': 1.0,
-        'sample_range': '(4,6)',
+        'sample_range': '(2,5)',
         'bg_quantile': 0.12, 'retention_thresh': 0.95,
         'reduction_thresh': 0.25, 'pad_box_ratio': 0.15,
         'native_sampling': 1,
         'shot_overrides': {
             5: {
-                'merging': 5, 'sample_range': '(2,5)',
+                'merging': 5,
                 'retention_thresh': 0.90, 'pad_box_ratio': 0.10,
                 'native_sampling': 0,
             },
@@ -76,13 +76,12 @@ BENCHMARK_CONFIGS = {
         'alpha': 0.5, 'beta': 0.5, 'exp': 0.0,
         'merging': 5, 'num_centers': 5, 'neg_points': 3,
         'use_score_filter': True, 'box_nms_thresh': 0.65,
-        'sample_range': '(2,4)',
+        'sample_range': '(2,5)',
         'bg_quantile': 0.12, 'retention_thresh': 0.85,
         'reduction_thresh': 0.20, 'pad_box_ratio': 0.08,
         'native_sampling': 0,
         'shot_overrides': {
             5: {
-                'sample_range': '(2,5)',
                 'retention_thresh': 0.88, 'pad_box_ratio': 0.10,
             },
         },
@@ -92,13 +91,12 @@ BENCHMARK_CONFIGS = {
         'alpha': 0.5, 'beta': 0.5, 'exp': 0.0,
         'merging': 5, 'num_centers': 5, 'neg_points': 3,
         'use_score_filter': True, 'box_nms_thresh': 0.65,
-        'sample_range': '(2,4)',
+        'sample_range': '(2,5)',
         'bg_quantile': 0.12, 'retention_thresh': 0.85,
         'reduction_thresh': 0.20, 'pad_box_ratio': 0.08,
         'native_sampling': 0,
         'shot_overrides': {
             5: {
-                'sample_range': '(2,5)',
                 'retention_thresh': 0.92, 'pad_box_ratio': 0.12,
             },
         },

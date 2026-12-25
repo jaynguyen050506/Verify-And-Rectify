@@ -48,7 +48,7 @@ python var_for_matcher.py \
     --repair_mode audit_full --bg_quantile 0.12 \
     --retention_thresh 0.95 --reduction_thresh 0.25 --pad_box_ratio 0.15 \
     --pure_base 1 --native_sampling 1 \
-    --box_nms_thresh 1.0 --sample-range "(4,6)" --multimask_output 0 \
+    --box_nms_thresh 1.0 --sample-range "(2,5)" --multimask_output 0 \
     --alpha_list 0.0 --beta_list 0.0 \
     --log-root ../results/matcher_var/fss/f0_n1_s42
 ```
@@ -88,7 +88,7 @@ python var_for_matcher.py \
     --retention_thresh 0.85 --reduction_thresh 0.20 --pad_box_ratio 0.08 \
     --pure_base 1 --native_sampling 0 \
     --use_score_filter --box_nms_thresh 0.65 \
-    --sample-range "(2,4)" --multimask_output 0 \
+    --sample-range "(2,5)" --multimask_output 0 \
     --alpha_list 0.0 --beta_list 0.0 \
     --log-root ../results/matcher_var/pascal_part/f0_n1_s42
 ```
