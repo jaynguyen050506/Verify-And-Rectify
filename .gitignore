@@ -1,0 +1,35 @@
+# Model weights (download separately)
+weights/*.pth
+weights/*.pt
+
+# Datasets (download separately)
+/data/
+
+# Experiment outputs & local workspaces
+Personalize-SAM/save/
+Matcher/save/
+Matcher/output/
+results/
+save/
+experiments/
+visualization/
+_CVPR_Submission__*/
+
+# Logs
+*.out
+*.log
+nohup.out
+
+# Python / virtual environments
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS
+.DS_Store

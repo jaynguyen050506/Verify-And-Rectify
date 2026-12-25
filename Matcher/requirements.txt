@@ -1,0 +1,12 @@
+numpy
+scipy
+pandas
+opencv-python
+pillow
+matplotlib
+tqdm
+pycocotools
+pyyaml
+timm
+POT
+natsort
