@@ -172,7 +172,7 @@ python Matcher/var_for_matcher.py --run_unit_tests
 | Setting | $\eta$ | $\gamma$ | $T$ | Positive Prompts (PerSAM-F) | Centers (Matcher) | Max Negative Prompts (PerSAM-F / Matcher) |
 |---|---|---|---|---|---|---|
 | Semantic (FSS-1000, COCO-20$^i$, LVIS-92$^i$) | $10^{-3}$ | $0.1$ | $6$ | $5$ | $8$ | $4$ / $4$ |
-| Part (PACO-Part, PASCAL-Part) | $10^{-4}$ | $0.1$ | $6$ | $3$ | $5$ | $2$ / $3$ |
+| Part (PACO-Part, PASCAL-Part) | $10^{-4}$ | $0.1$ | $6$ | $3$ | $5$ | $3$ / $3$ |
 
 ---
 
