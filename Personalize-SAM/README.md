@@ -115,13 +115,20 @@ python pr_magic_for_persam.py \
 
 ## License & Upstream Acknowledgement
 
-This module builds upon [Personalize-SAM](https://github.com/ZrrSkywalker/Personalize-SAM) (ICLR 2024) and [Segment Anything](https://github.com/facebookresearch/segment-anything). See [LICENSE.txt](LICENSE.txt).
+This module builds upon [PR-MaGIC](https://github.com/POSTECH-MinjaeLee/PR-MaGIC) (CVPR 2026), [Personalize-SAM](https://github.com/ZrrSkywalker/Personalize-SAM) (ICLR 2024), and [Segment Anything](https://github.com/facebookresearch/segment-anything). The preserved baseline script `pr_magic_for_persam.py` and test-time Langevin gradient flow pipeline originate from PR-MaGIC. See [LICENSE.txt](LICENSE.txt).
 
 ```bibtex
+@inproceedings{lee2026prmagic,
+  title     = {PR-MaGIC: Prompt Refinement Via Mask Decoder Gradient Flow For In-Context Segmentation},
+  author    = {Lee, Minjae and Hur, Sungwoo and Hwang, Soojin and Kim, Won Hwa},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2026}
+}
+
 @inproceedings{zhang2024persam,
-  title={Personalize Segment Anything Model with One Shot},
-  author={Zhang, Renrui and Jiang, Zhengkai and Guo, Ziyu and Yan, Shilin and Pan, Junting and Dong, Hao and Gao, Peng and Li, Hongsheng},
-  booktitle={ICLR},
-  year={2024}
+  title     = {Personalize Segment Anything Model with One Shot},
+  author    = {Zhang, Renrui and Jiang, Zhengkai and Guo, Ziyu and Yan, Shilin and Pan, Junting and Dong, Hao and Gao, Peng and Li, Hongsheng},
+  booktitle = {ICLR},
+  year      = {2024}
 }
 ```
